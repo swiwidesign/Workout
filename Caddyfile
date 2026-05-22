@@ -1,0 +1,10 @@
+{$DOMAIN} {
+	encode gzip zstd
+
+	# Forward everything to the SparkyFitness frontend (nginx), which serves the
+	# React app and internally proxies /api, /uploads and /health-data to the server.
+	# Caddy terminates TLS and auto-renews certificates from Let's Encrypt.
+	reverse_proxy frontend:80 {
+		header_up X-Forwarded-Proto https
+	}
+}
